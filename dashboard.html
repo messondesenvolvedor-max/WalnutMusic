@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Walnut Music</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            🌳 Walnut Music
+
+        </div>
+
+        <button id="logout">
+
+            Sair
+
+        </button>
+
+    </nav>
+
+    <!-- Dashboard -->
+
+    <div class="dashboard">
+
+        <!-- Menu lateral -->
+
+        <aside class="menu-lateral">
+
+            <h2>Biblioteca</h2>
+
+            <ul>
+
+                <li id="menuInicio">🏠 Início</li>
+
+                <li id="menuMusicas">🎵 Minhas músicas</li>
+
+                <li id="menuFavoritas">❤️ Favoritas</li>
+
+                <li id="menuPlaylists">📂 Playlists</li>
+
+                <li id="menuUpload">⬆️ Upload</li>
+
+            </ul>
+
+        </aside>
+
+        <!-- Conteúdo -->
+
+        <main class="conteudo">
+
+            <h1>Minha Biblioteca</h1>
+
+            <p>
+
+                Faça upload das suas músicas e acesse-as em qualquer lugar.
+
+            </p>
+            <div class="estatisticas">
+
+    <div class="estatistica">
+        <h3 id="totalMusicas">0</h3>
+        <p>Músicas</p>
+    </div>
+
+    <div class="estatistica">
+        <h3 id="totalFavoritas">0</h3>
+        <p>Favoritas</p>
+    </div>
+
+</div>
+
+            <!-- Upload -->
+
+            <div class="upload">
+
+                <input
+                    type="file"
+                    id="arquivo"
+                    accept=".mp3,.wav,.ogg,.m4a,.flac,audio/*">
+
+                <button id="enviar">
+
+                    Enviar Música
+
+                </button>
+
+            </div>
+
+            <hr>
+
+            <!-- Pesquisa -->
+
+            <div class="pesquisa">
+
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="🔎 Pesquisar músicas...">
+
+            </div>
+
+            <h2 id="tituloLista">Minha Biblioteca</h2>
+
+<div id="areaPlaylists" style="display:none;">
+
+    <div class="playlists-topo">
+
+        <button id="novaPlaylist">
+            ➕ Nova Playlist
+        </button>
+        <div id="conteudoPlaylist" style="display:none;">
+          <button id="voltarPlaylists" class="btnPlay">
+    ← Voltar para Playlists
+</button>
+
+    <h2 id="nomePlaylistAtual"></h2>
+
+    <button id="adicionarMusicaPlaylist">
+        🎵 Adicionar Música
+    </button>
+
+    <div
+        id="listaMusicasPlaylist"
+        class="lista-musicas">
+
+    </div>
+
+</div>
+
+    </div>
+
+    <div id="listaPlaylists" class="lista-playlists">
+
+    </div>
+
+</div>
+
+<div
+    id="listaMusicas"
+    class="lista-musicas">
+
+</div>
+
+        </main>
+
+    </div>
+
+    <!-- PLAYER FIXO -->
+
+    <div class="player">
+
+        <div class="musicaAtual">
+
+            <img
+
+                id="capaAtual"
+
+                src="https://placehold.co/70x70/1f2937/FFFFFF?text=🎵"
+
+                alt="Capa">
+
+            <div>
+
+                <h3 id="tituloAtual">
+
+                    Nenhuma música
+
+                </h3>
+
+                <p id="status">
+
+                    Escolha uma música
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <audio
+            id="player"
+            controls>
+
+        </audio>
+
+    </div>
+    <!-- MODAL PLAYLIST -->
+
+<div id="modalPlaylist" class="modal">
+
+    <div class="modal-conteudo">
+
+        <h2>Nova Playlist</h2>
+
+        <input
+            type="text"
+            id="nomePlaylist"
+            placeholder="Nome da playlist">
+
+        <div class="modal-botoes">
+
+            <button id="cancelarPlaylist" class="btnExcluir">
+                Cancelar
+            </button>
+
+            <button id="salvarPlaylist" class="btnPlay">
+                Salvar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- MODAL ADICIONAR MÚSICA -->
+
+<div id="modalMusicas" class="modal">
+
+    <div class="modal-conteudo">
+
+        <h2>Adicionar músicas</h2>
+
+        <div id="listaAdicionarMusicas"></div>
+
+        <div class="modal-botoes">
+
+            <button id="fecharModalMusicas" class="btnExcluir">
+
+                Fechar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- Scripts -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+    <script src="js/supabase.js"></script>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>
